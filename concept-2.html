@@ -507,5 +507,10 @@ $('#again').onclick=()=>{BAG=[];upd();$('#co').classList.remove('on');document.b
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));setTimeout(()=>$$('.rv').forEach(el=>el.classList.add('in')),2500);
 upd();
+/* deep links (#favours, #shop…): the grid is built by JS and photos load late, so re-land on the section once the page has settled */
+(function(){const h=location.hash.slice(1);if(!h)return;if('scrollRestoration'in history)history.scrollRestoration='manual';
+ let go=()=>{const el=document.getElementById(h);if(!el)return;const top=el.getBoundingClientRect().top+scrollY-($('.hdr')?.offsetHeight||0);document.documentElement.style.scrollBehavior='auto';scrollTo(0,top);document.documentElement.style.scrollBehavior=''};
+ go();requestAnimationFrame(go);addEventListener('load',()=>{go();setTimeout(go,400);setTimeout(go,1200)});
+ const stop=()=>{['wheel','touchstart','keydown'].forEach(e=>removeEventListener(e,stop));go=()=>{}};setTimeout(()=>['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,stop,{passive:true})),50);setTimeout(stop,4000);})();
 </script>
 </body></html>
